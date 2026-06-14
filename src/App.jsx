@@ -1,9 +1,7 @@
+import { AppRoutes } from "./router/index.jsx"
+
 function App() {
-  return (
-    <main className="app">
-      <h1>仿网易云音乐</h1>
-    </main>
-  )
+  return <AppRoutes />
 }
 
 export default App
