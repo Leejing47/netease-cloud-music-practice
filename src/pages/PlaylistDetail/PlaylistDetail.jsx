@@ -6,6 +6,8 @@ import { formatCount } from "../../utils/format"
 import { Play } from "lucide-react"
 import SongTable from "../../components/music/SongTable"
 import './PlaylistDetail.css'
+import { useDispatch } from "react-redux"
+import { playPlaylist, playSong } from "../../store/modules/playerSlice.js"
 
 function PlaylistDetail() {
   const { id } = useParams()
@@ -13,8 +15,13 @@ function PlaylistDetail() {
   const playlist = data?.playlist
   const songs = playlist?.tracks || []
 
+  const dispatch = useDispatch()
   function handlePlay(song) {
-    console.log('播放器')
+    dispatch(playSong(song))
+  }
+
+  function handlePlayAll() {
+    dispatch(playPlaylist(songs))
   }
 
   return (
@@ -27,7 +34,7 @@ function PlaylistDetail() {
               <hi>{playlist.name}</hi>
               <p className="muted">{playlist.description || '暂无简介'}</p>
               <p className="muted">{formatCount(playlist.playCount)} 次播放</p>
-              <button className="button" type="button" onClick={() => handlePlay(songs[0])}>
+              <button className="button" type="button" onClick={handlePlayAll}>
                 <Play size={16} fill="currentColor" />
                 播放全部
               </button>
