@@ -1,0 +1,6 @@
+.state-view {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+  color: var(--color-muted);
+}
