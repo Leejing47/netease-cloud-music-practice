@@ -1,0 +1,28 @@
+.playlist-detail {
+  display: grid;
+  gap: 28px;
+}
+
+.playlist-hero {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.playlist-hero img {
+  width: 220px;
+  aspect-ratio: 1;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+
+.playlist-hero h1 {
+  margin: 0 0 12px;
+  font-size: 30px;
+}
+
+.playlist-hero p {
+  max-width: 760px;
+  line-height: 1.7;
+}

@@ -1,0 +1,31 @@
+.song-table {
+  display: grid;
+  gap: 6px;
+}
+
+.song-table__row {
+  display: grid;
+  grid-template-columns: 42px 36px 1.6fr 1fr 1fr;
+  gap: 12px;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  background: #fff;
+}
+
+.song-table__index {
+  color: var(--color-muted);
+}
+
+.song-table__play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: 50%;
+  background: #f3f4f6;
+  color: var(--color-primary);
+}
