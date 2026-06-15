@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from "react-router-dom"
 import { Disc3, Home, ListMusic, Search, UserRound } from 'lucide-react'
 import './MainLayout.css'
+import PlayerBar from "../components/player/PlayerBar"
 
 const navItems = [
   { to: '/home', label: '发现音乐', icon: Home },
@@ -41,7 +42,9 @@ function MainLayout() {
           <Outlet />
         </main>
 
-        <footer className="player-placeholder">播放器区域</footer>
+        <footer className="player-placeholder">
+          <PlayerBar />
+        </footer>
       </section>
     </div>
   )
