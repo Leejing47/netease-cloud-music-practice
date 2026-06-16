@@ -1,14 +1,18 @@
-import { useEffect, useRef } from "react"
-import { Pause, Play, SkipBack, SkipForward } from 'lucide-react'
+import { useEffect, useRef, useState } from "react"
+import { Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react'
 import { useDispatch, useSelector } from "react-redux"
 import { getSongUrl } from "../../services/modules/song"
 import { playNext, playPrev, setPlaying } from "../../store/modules/playerSlice"
 import './PlayerBar.css'
+import { formatDuration } from "../../utils/format"
 
 function PlayerBar() {
   const audioRef = useRef(null)
   const dispatch = useDispatch()
   const { currentSong, playing } = useSelector(state => state.player)
+  const [currentTime, setCurrentTime] = useState(0)
+  const [duration, setDuration] = useState(0)
+  const [volume, setVolume] = useState(0.8)
 
   useEffect(() => {
     if (!currentSong) return
@@ -18,11 +22,12 @@ function PlayerBar() {
       const url = res.data?.[0]?.url
       if (url && audioRef.current) {
         audioRef.current.src = url
+        audioRef.current.volume = volume
         audioRef.current.play()
       }
     }
     loadSongUrl()
-  }, [currentSong])
+  }, [currentSong, volume])
 
   useEffect(() => {
     if (!audioRef.current) return
@@ -30,13 +35,34 @@ function PlayerBar() {
     else audioRef.current.pause()
   }, [playing])
 
-  function togglePlay() {
-    dispatch(setPlaying(!playing))
+  function handleTimeUpdate() {
+    setCurrentTime(audioRef.current.currentTime)
+  }
+
+  function handleLoadedMetadate() {
+    setDuration(audioRef.current.duration)
+  }
+
+  function handleProgressChange(e) {
+    const nextTime = Number(e.target.value)
+    audioRef.current.currentTime = nextTime
+    setCurrentTime(nextTime)
+  }
+
+  function handleVolumeChange(e) {
+    const nextVolume = Number(e.target.value)
+    setVolume(nextVolume)
+    audioRef.current.volume = nextVolume
   }
 
   return (
     <div className="player-bar">
-      <audio ref={audioRef} onEnded={() => dispatch(playNext())} />
+      <audio
+        ref={audioRef}
+        onEnded={() => dispatch(playNext())}
+        onLoadedMetadata={handleLoadedMetadate}
+        onTimeUpdate={handleTimeUpdate}
+      />
 
       <div className="player-song">
         {currentSong ? (
@@ -49,17 +75,36 @@ function PlayerBar() {
         )}
       </div>
 
-      <div className="player-controls">
-        <button type="button" onClick={() => dispatch(playPrev())}>
-          <SkipBack size={20} />
-        </button>
-        <button type="button" className="player-play" onClick={togglePlay} disabled={!currentSong}>
-          {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
-        </button>
-        <button type="button" onClick={() => dispatch(playNext())}>
-          <SkipForward size={20} />
-        </button>
+      <div className="player-center">
+        <div className="player-controls">
+          <button type="button" onClick={() => dispatch(playPrev())}>
+            <SkipBack size={20} />
+          </button>
+          <button type="button" className="player-play" onClick={() => dispatch(setPlaying(!playing))} disabled={!currentSong}>
+            {playing ? <Pause size={22} fill="currentColor" /> : <Play size={22} fill="currentColor" />}
+          </button>
+          <button type="button" onClick={() => dispatch(playNext())}>
+            <SkipForward size={20} />
+          </button>
+        </div>
+
+        <div className="player-progress">
+          <span>{formatDuration(currentTime)}</span>
+          <input
+            type="range"
+            min="0"
+            max={duration || 0}
+            value={currentTime}
+            onChange={handleProgressChange}
+          />
+          <span>{formatDuration(duration)}</span>
+        </div>
       </div>
+
+      <label className="player-volume">
+        <Volume2 size={18} />
+        <input min="0" max="1" step="0.01" type="range" value={volume} onChange={handleVolumeChange} />
+      </label>
     </div>
   )
 }

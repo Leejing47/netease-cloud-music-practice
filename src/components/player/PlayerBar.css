@@ -43,3 +43,31 @@
   background: var(--color-primary);
   color: #fff;
 }
+
+.player-center {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+}
+
+.player-progress {
+  display: grid;
+  grid-template-columns: 42px 280px 42px;
+  gap: 8px;
+  align-items: center;
+  color: var(--color-muted);
+  font-size: 12px;
+}
+
+.player-progress input,
+.player-volume input {
+  width: 100%;
+}
+
+.player-volume {
+  display: grid;
+  grid-template-columns: 20px 120px;
+  gap: 8px;
+  align-items: center;
+  justify-self: end;
+}
