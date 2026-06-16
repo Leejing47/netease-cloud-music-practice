@@ -1,5 +1,6 @@
 import { Play } from "lucide-react"
 import './SongTable.css'
+import { memo } from 'react'
 
 function SongTable({ songs, onPlay }) {
   return (
@@ -19,4 +20,4 @@ function SongTable({ songs, onPlay }) {
   )
 }
 
-export default SongTable
+export default memo(SongTable)
