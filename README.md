@@ -1,67 +1,33 @@
-﻿# 仿网易云音乐前端练习项目
+﻿## 功能
 
-这是一个面向前端学习的 React 项目骨架，用来练习组件拆分、路由、状态管理、接口请求、播放器交互、Git 工作流和部署。
-
-当前只搭建骨架，不包含业务代码。你可以按照 `docs/DAILY_PLAN.md` 从第 1 天开始逐步实现。
-
-如果你需要每天具体要写哪些文件和代码，请看 `docs/daily-code/README.md`。
-
-## 技术栈建议
-
-- React 18
-- Vite
-- React Router
-- Redux Toolkit
-- Axios
-- CSS Modules 或普通 CSS
-- Git + GitHub
-
-## 目标功能
-
-- 首页推荐、歌单、排行榜、歌手入口
-- 搜索歌曲、歌手、专辑、歌单
-- 歌单详情页
-- 歌曲播放、暂停、上一首、下一首、进度条、音量
-- 播放列表和历史记录
-- 登录态模拟或真实接口登录
+- 首页推荐歌单
+- 搜索歌曲
+- 歌单详情
+- 播放器控制
+- 播放队列
+- 排行榜
+- 模拟登录
 - 响应式布局
-- 错误、加载、空状态处理
 
-## 开发前准备
+## 技术亮点
 
-```bash
-npm install
-git init
-git add .
-git commit -m "chore: init project skeleton"
-```
+- 使用 React Router 管理页面路由
+- 使用 Redux Toolkit 管理播放器和用户状态
+- 使用 Axios 封装请求层
+- 使用自定义 Hooks 复用异步请求、防抖、本地缓存逻辑
+- 使用懒加载优化首屏资源
+- 使用 Error Boundary 兜底渲染错误
 
-如果你已经在 GitHub 创建了远程仓库：
+## 项目难点
 
-```bash
-git branch -M main
-git remote add origin git@github.com:你的用户名/你的仓库名.git
-git push -u origin main
-```
+### 1. 播放器状态跨页面共享
 
-## 本地运行
+解决方案：把当前歌曲、播放列表、播放状态放到 Redux 中，页面只负责派发播放动作。
 
-```bash
-npm install
-npm run dev
-```
+### 2. 搜索请求竞态
 
-## 生产构建
+解决方案：使用防抖减少请求，并在 effect 清理函数中标记旧请求结果失效。
 
-```bash
-npm run build
-npm run preview
-```
+### 3. 响应式布局
 
-## 环境变量
-
-复制 `.env.example` 为 `.env`，然后填写接口地址：
-
-```env
-VITE_API_BASE_URL=http://localhost:3000
-```
+解决方案：优先使用 Grid 和 Flex 的自适应能力，再用媒体查询处理侧边栏和播放器布局。
