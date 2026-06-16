@@ -21,12 +21,19 @@ function PlayerBar() {
     if (!currentSong) return
 
     async function loadSongUrl() {
-      const res = await getSongUrl(currentSong.id)
-      const url = res.data?.[0]?.url
-      if (url && audioRef.current) {
-        audioRef.current.src = url
-        audioRef.current.volume = volume
-        audioRef.current.play()
+      try {
+        const res = await getSongUrl(currentSong.id)
+        const url = res.data?.[0]?.url
+        if (url && audioRef.current) {
+          audioRef.current.src = url
+          audioRef.current.volume = volume
+          audioRef.current.play()
+        }
+      } catch (error) {
+        {
+          console.log(error)
+          dispatch(setPlaying(false))
+        }
       }
     }
     loadSongUrl()
