@@ -26,3 +26,13 @@
   max-width: 760px;
   line-height: 1.7;
 }
+
+@media (max-width:760px) {
+  .playlist-hero {
+    grid-template-columns: 1fr;
+  }
+
+  .playlist-hero img {
+    width: min(220px, 100%);
+  }
+}

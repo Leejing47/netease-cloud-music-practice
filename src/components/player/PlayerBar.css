@@ -71,3 +71,20 @@
   align-items: center;
   justify-self: end;
 }
+
+@media (max-width:760px) {
+  .player-bar {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px 0;
+  }
+
+  .player-progress {
+    grid-template-columns: 38px minmax(120px, 1fr) 38px;
+    width: 100%;
+  }
+
+  .player-volume {
+    display: none;
+  }
+}

@@ -67,3 +67,52 @@
   padding: 28px;
   overflow: auto;
 }
+
+@media (max-width:900px) {
+  .main-layout {
+    grid-template-columns: 72px minmax(0, 1fr);
+  }
+  
+  .brand span,
+  .nav-link span {
+    display: none;
+  }
+
+  .brand,
+  .nav-link {
+    justify-content: center;
+  }
+}
+
+@media (max-width:640px) {
+  .main-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 12px;
+  }
+
+  .brand {
+    margin-bottom: 0;
+  }
+
+  .nav-list {
+    display: flex;
+    overflow-x: auto;
+  }
+
+  .main-panel {
+    grid-template-columns: 56px minmax(0,1fr) auto;
+  }
+
+  .page-shell {
+    padding: 18px;
+  }
+}

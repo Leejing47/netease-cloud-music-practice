@@ -29,3 +29,13 @@
   background: #f3f4f6;
   color: var(--color-primary);
 }
+
+@media (max-width:760px) {
+  .song-table__row {
+    grid-template-columns: 34px 32px minmax(0, 1fr);
+  }
+
+  .song-table__row span:nth-last-child(-n+2) {
+    display: none;
+  }
+}
