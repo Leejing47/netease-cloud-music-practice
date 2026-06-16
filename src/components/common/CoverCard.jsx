@@ -15,3 +15,5 @@ function CoverCard({ title, subtitle, cover, onClick }) {
     </button>
   )
 }
+
+export default CoverCard
