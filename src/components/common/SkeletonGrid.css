@@ -1,0 +1,30 @@
+.skeleton-card {
+  display: grid;
+  gap: 10px;
+}
+
+.skeleton-card div,
+.skeleton-card span {
+  border-radius: var(--radius-md);
+  background: linear-gradient(90deg, #eef0f4, #f7f8fa, #eef0f4);
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.2s infinite;
+}
+
+.skeleton-card div {
+  aspect-ratio: 1;
+}
+
+.skeleton-card span {
+  height: 16px;
+}
+
+.skeleton-card span:last-child {
+  width: 60%;
+}
+
+@keyframes skeleton-loading {
+  to {
+    background-position-x: -200%;
+  }
+}
