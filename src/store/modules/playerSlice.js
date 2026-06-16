@@ -47,6 +47,19 @@ const playerSlice = createSlice({
       if (!state.playlist.length || !state.currentSong) return
 
       const currentIndex = state.playlist.findIndex(song => song.id === state.currentSong.id)
+
+      if (state.mode === 'random') {
+        const randomIndex = Math.floor(Math.random() * state.playlist.length)
+        state.currentSong = state.playlist[randomIndex]
+        state.playing = true
+        return
+      }
+
+      if(state.mode === 'single'){
+        state.playing = true
+        return 
+      }
+      
       const nextIndex = currentIndex >= state.playlist.length - 1 ? 0 : currentIndex + 1
       state.currentSong = state.playlist[nextIndex]
       state.playing = true

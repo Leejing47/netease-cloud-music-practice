@@ -1,0 +1,46 @@
+.queue-mask {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgb(0 0 0 / 18%);
+}
+
+.queue-panel {
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 360px;
+  height: 100%;
+  padding: 18px;
+  background: #fff;
+  box-shadow: -10px 0 30px rgb(0 0 0 / 12%);
+}
+
+.queue-panel header,
+.queue-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.queue-panel button,
+.queue-row button {
+  border: 0;
+  background: transparent;
+}
+
+.queue-list {
+  display: grid;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.queue-row {
+  padding: 10px;
+  border-radius: var(--radius-md);
+}
+
+.queue-row.active {
+  background: #fff1f1;
+  color: var(--color-primary);
+}

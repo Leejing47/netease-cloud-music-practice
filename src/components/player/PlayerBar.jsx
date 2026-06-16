@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react"
-import { Pause, Play, SkipBack, SkipForward, Volume2 } from 'lucide-react'
+import { Pause, Play, SkipBack, SkipForward, Volume2, ListMusic, Repeat, Repeat1, Shuffle } from 'lucide-react'
 import { useDispatch, useSelector } from "react-redux"
 import { getSongUrl } from "../../services/modules/song"
-import { playNext, playPrev, setPlaying } from "../../store/modules/playerSlice"
+import { playNext, playPrev, setPlaying, setMode } from "../../store/modules/playerSlice"
 import './PlayerBar.css'
 import { formatDuration } from "../../utils/format"
+import PlayQueue from "./PlayQueue"
 
 function PlayerBar() {
   const audioRef = useRef(null)
@@ -13,6 +14,8 @@ function PlayerBar() {
   const [currentTime, setCurrentTime] = useState(0)
   const [duration, setDuration] = useState(0)
   const [volume, setVolume] = useState(0.8)
+  const [queueOpen, setQueueOpen] = useState(false)
+  const mode = useSelector(state => state.player.mode)
 
   useEffect(() => {
     if (!currentSong) return
@@ -53,6 +56,17 @@ function PlayerBar() {
     const nextVolume = Number(e.target.value)
     setVolume(nextVolume)
     audioRef.current.volume = nextVolume
+  }
+
+  const modeIcon = {
+    sequence: <Repeat size={18} />,
+    single: <Repeat1 size={18} />,
+    random: <Shuffle size={18} />
+  }
+
+  function toggleMode() {
+    const nextMode = mode === 'sequence' ? 'single' : mode === 'single' ? 'random' : 'sequence'
+    dispatch(setMode(nextMode))
   }
 
   return (
@@ -105,6 +119,14 @@ function PlayerBar() {
         <Volume2 size={18} />
         <input min="0" max="1" step="0.01" type="range" value={volume} onChange={handleVolumeChange} />
       </label>
+
+      <button type="button" className="player-tool" onClick={toggleMode}>
+        {modeIcon[mode]}
+      </button>
+      <button type="button" className="player-tool" onClick={() => setQueueOpen(true)}>
+        <ListMusic size={18} />
+      </button>
+      <PlayQueue open={queueOpen} onClose={() => setQueueOpen(false)} />
     </div>
   )
 }
