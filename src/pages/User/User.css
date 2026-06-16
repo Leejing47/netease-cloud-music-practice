@@ -1,0 +1,13 @@
+.user-card {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  padding: 20px;
+}
+
+.user-card img {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+}
